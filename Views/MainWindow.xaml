@@ -1,0 +1,65 @@
+<Window x:Class="GoogleAccountManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GoogleAccountManager.Controls"
+        Title="Google Account Manager" Style="{StaticResource ApplicationWindowStyle}" Width="1180" Height="760"
+        MinWidth="880" MinHeight="560" WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize" Background="{StaticResource BackgroundBrush}">
+    <Window.Resources><controls:GeometryResourceConverter x:Key="IconConverter" /></Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid Margin="14,26,14,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Margin="8,0,6,32">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="44" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Background="{StaticResource AccentSurfaceBrush}" BorderBrush="{StaticResource AccentBrush}"
+                            BorderThickness="1" CornerRadius="9" Width="34" Height="36" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <controls:OutlineIcon Data="{StaticResource GoogleAccountIcon}" Width="24" Height="24" Foreground="{StaticResource AccentBrush}" />
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="Google Account&#x0a;Manager" FontSize="14" FontWeight="SemiBold"
+                               LineHeight="20" VerticalAlignment="Center" />
+                </Grid>
+                <TextBlock Grid.Row="1" Text="WORKSPACE" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource SecondaryTextBrush}" Margin="16,0,0,10" />
+                <ListBox Grid.Row="2" ItemsSource="{Binding NavigationItems}" SelectedItem="{Binding SelectedNavigationItem, Mode=TwoWay}"
+                         Background="Transparent" BorderThickness="0" Padding="0" VerticalAlignment="Top"
+                         ItemContainerStyle="{StaticResource NavigationItemStyle}" SelectionMode="Single"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="Main navigation" KeyboardNavigation.TabNavigation="Once">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="30" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <controls:OutlineIcon Data="{Binding IconKey, Converter={StaticResource IconConverter}}" Width="20" Height="20"
+                                                      HorizontalAlignment="Left" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" FontSize="13" TextWrapping="NoWrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border Grid.Row="3" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="8,20,8,0" Padding="4,16,4,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:OutlineIcon Data="{StaticResource OverviewIcon}" Width="14" Height="14" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,8,0" />
+                        <TextBlock Text="Windows desktop" Style="{StaticResource CaptionTextStyle}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+        <ScrollViewer x:Name="PageContentScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="32,28,32,28"
+                      CanContentScroll="False" PanningMode="VerticalOnly" AutomationProperties.Name="Page content">
+            <StackPanel>
+                <TextBlock Text="{Binding CurrentPage.Title}" FontSize="27" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding CurrentPage.Subtitle}" Style="{StaticResource BodyTextStyle}" Margin="0,7,0,26" />
+                <ContentControl Content="{Binding CurrentPage, NotifyOnTargetUpdated=True}" HorizontalContentAlignment="Stretch" TargetUpdated="PageContentChanged" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

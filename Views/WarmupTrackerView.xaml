@@ -1,0 +1,9 @@
+<UserControl x:Class="GoogleAccountManager.Views.WarmupTrackerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GoogleAccountManager.Controls">
+    <controls:EmptyState IconData="{StaticResource WarmupIcon}"
+                         Heading="No active warmup schedules."
+                         Description="Your account preparation schedules will appear here once warmup tracking is available."
+                         VerticalAlignment="Top" />
+</UserControl>

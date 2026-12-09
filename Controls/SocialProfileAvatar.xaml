@@ -1,0 +1,40 @@
+<UserControl x:Class="GoogleAccountManager.Controls.SocialProfileAvatar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GoogleAccountManager.Controls"
+             x:Name="Root" Focusable="False" IsHitTestVisible="False"
+             Width="{Binding Diameter, ElementName=Root}" Height="{Binding Diameter, ElementName=Root}">
+    <UserControl.Resources>
+        <local:SocialAvatarImageConverter x:Key="SocialAvatarImageConverter" />
+        <local:GeometryResourceConverter x:Key="SocialAvatarIconConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Ellipse Fill="{DynamicResource AccentSurfaceBrush}" />
+        <Viewbox Margin="8" Stretch="Uniform">
+            <Viewbox.Style>
+                <Style TargetType="Viewbox">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Fill.ImageSource, ElementName=AvatarImage}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Viewbox.Style>
+            <local:OutlineIcon Data="{Binding IconKey, ElementName=Root, Converter={StaticResource SocialAvatarIconConverter}}"
+                               Width="26" Height="26" Foreground="{DynamicResource AccentBrush}" />
+        </Viewbox>
+        <Ellipse x:Name="AvatarImage">
+            <Ellipse.Fill>
+                <ImageBrush Stretch="UniformToFill">
+                    <ImageBrush.ImageSource>
+                        <MultiBinding Converter="{StaticResource SocialAvatarImageConverter}">
+                            <Binding Path="PreviewImage" ElementName="Root" />
+                            <Binding Path="AvatarPath" ElementName="Root" />
+                        </MultiBinding>
+                    </ImageBrush.ImageSource>
+                </ImageBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+    </Grid>
+</UserControl>

@@ -1,0 +1,61 @@
+<Window x:Class="GoogleAccountManager.Views.EditSocialProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GoogleAccountManager.Controls"
+        Title="Edit Social Profile" Style="{StaticResource ApplicationWindowStyle}"
+        Width="540" SizeToContent="Height" MaxHeight="740" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        AutomationProperties.Name="Edit Social Profile" AutomationProperties.AutomationId="EditSocialProfileDialog">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="26,22,26,24">
+            <TextBlock Text="Edit Social Profile" FontSize="21" FontWeight="SemiBold" />
+            <TextBlock Text="Update the profile saved in your local organizer." Style="{StaticResource BodyTextStyle}" Margin="0,7,0,18" />
+            <StackPanel IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Profile picture" Margin="0,0,0,9" />
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <controls:SocialProfileAvatar PreviewImage="{Binding PreviewImage}" IconKey="{Binding IconKey}" Diameter="56" VerticalAlignment="Top" Margin="0,0,14,0" AutomationProperties.Name="Social profile picture preview" />
+                    <StackPanel Grid.Column="1">
+                        <WrapPanel>
+                            <Button Command="{Binding ChoosePictureCommand}" Margin="0,0,8,5" AutomationProperties.AutomationId="ChooseSocialPictureButton">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                                        <Setter Property="Content" Value="Choose Image" />
+                                        <Style.Triggers><DataTrigger Binding="{Binding HasPicture}" Value="True"><Setter Property="Content" Value="Replace Image" /></DataTrigger></Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                            <Button Content="Remove Image" Command="{Binding RemovePictureCommand}" IsEnabled="{Binding HasPicture}"
+                                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,5" AutomationProperties.AutomationId="RemoveSocialPictureButton" />
+                        </WrapPanel>
+                        <TextBlock Text="PNG or JPG. A local copy is saved." Style="{StaticResource CaptionTextStyle}" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Grid>
+                <Label Content="Platform (required)" Target="{Binding ElementName=EditSocialPlatformInput}" Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox x:Name="EditSocialPlatformInput" ItemsSource="{Binding Platforms}" SelectedItem="{Binding SelectedPlatform}" Style="{StaticResource FormComboBoxStyle}"
+                          AutomationProperties.Name="Platform" AutomationProperties.AutomationId="EditSocialPlatformInput" />
+                <Label Content="Profile name (required)" Target="{Binding ElementName=EditSocialNameInput}" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="EditSocialNameInput" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}"
+                         AutomationProperties.Name="Profile name" AutomationProperties.AutomationId="EditSocialNameInput" />
+                <Label Content="Username / Handle (optional)" Target="{Binding ElementName=EditSocialUsernameInput}" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="EditSocialUsernameInput" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}"
+                         AutomationProperties.Name="Username or handle" AutomationProperties.AutomationId="EditSocialUsernameInput" />
+                <Label Content="Profile URL (required)" Target="{Binding ElementName=EditSocialUrlInput}" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="EditSocialUrlInput" Text="{Binding ProfileUrl, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}"
+                         AutomationProperties.Name="Profile URL" AutomationProperties.AutomationId="EditSocialUrlInput" />
+                <TextBlock Text="Use a complete http:// or https:// address." Style="{StaticResource CaptionTextStyle}" Margin="0,5,0,0" />
+                <Label Content="Notes (optional)" Target="{Binding ElementName=EditSocialNotesInput}" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="EditSocialNotesInput" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}"
+                         Height="76" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Notes" AutomationProperties.AutomationId="EditSocialNotesInput" />
+            </StackPanel>
+            <Border Margin="0,14,0,0" Padding="12,9" CornerRadius="6" Background="{StaticResource ErrorSurfaceBrush}"
+                    Visibility="{Binding HasValidationMessage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding ValidationMessage}" Foreground="{StaticResource ErrorTextBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Validation message" />
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource SecondaryButtonStyle}" IsEnabled="{Binding CanClose}" MinWidth="78" Margin="0,0,10,0" />
+                <Button Content="{Binding SaveButtonText}" Command="{Binding SaveCommand}" IsDefault="True" Style="{StaticResource PrimaryButtonStyle}" MinWidth="100" AutomationProperties.AutomationId="SaveSocialChangesButton" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

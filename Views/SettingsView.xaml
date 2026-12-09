@@ -1,0 +1,68 @@
+<UserControl x:Class="GoogleAccountManager.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GoogleAccountManager.Controls">
+    <StackPanel>
+        <TextBlock Text="Application" Style="{StaticResource SectionTitleStyle}"
+                   Margin="0,0,0,12" />
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Background="{StaticResource AccentSurfaceBrush}"
+                        Width="40" Height="40" CornerRadius="10"
+                        VerticalAlignment="Top" Margin="0,0,14,0">
+                    <controls:OutlineIcon Data="{StaticResource GoogleAccountIcon}"
+                                          Width="22" Height="22"
+                                          Foreground="{StaticResource AccentBrush}" />
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock Text="{Binding ApplicationName}"
+                               FontSize="14" FontWeight="SemiBold"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="Your local account workspace"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="Version" Style="{StaticResource CaptionTextStyle}"
+                               HorizontalAlignment="Right" />
+                    <TextBlock Text="{Binding Version}" Style="{StaticResource BodyTextStyle}"
+                               HorizontalAlignment="Right" Margin="0,4,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Text="Appearance" Style="{StaticResource SectionTitleStyle}"
+                   Margin="0,0,0,12" />
+        <Border Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <controls:OutlineIcon Data="{StaticResource PaletteIcon}"
+                                      Width="22" Height="22"
+                                      Foreground="{StaticResource SecondaryTextBrush}"
+                                      VerticalAlignment="Center" Margin="0,0,16,0" />
+                <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                    <TextBlock Text="Theme" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{StaticResource PrimaryTextBrush}" />
+                    <TextBlock Text="Current application appearance"
+                               Style="{StaticResource CaptionTextStyle}"
+                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <Border Grid.Column="2" Background="{StaticResource AccentSurfaceBrush}"
+                        CornerRadius="6" Padding="10,5" VerticalAlignment="Center">
+                    <TextBlock Text="Dark" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" />
+                </Border>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

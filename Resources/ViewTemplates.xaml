@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:GoogleAccountManager.ViewModels"
+                    xmlns:views="clr-namespace:GoogleAccountManager.Views">
+    <DataTemplate DataType="{x:Type vm:OverviewViewModel}"><views:OverviewView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:GoogleAccountsViewModel}"><views:GoogleAccountsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SocialProfilesViewModel}"><views:SocialProfilesView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:WarmupTrackerViewModel}"><views:WarmupTrackerView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:AiCreditsMonitorViewModel}"><views:AiCreditsMonitorView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView /></DataTemplate>
+</ResourceDictionary>

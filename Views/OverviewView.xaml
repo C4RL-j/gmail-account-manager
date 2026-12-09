@@ -1,0 +1,112 @@
+<UserControl x:Class="GoogleAccountManager.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GoogleAccountManager.Controls">
+    <StackPanel>
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="YOUR WORKSPACE"
+                           FontSize="11" FontWeight="SemiBold"
+                           Foreground="{StaticResource AccentBrush}" />
+                <TextBlock Text="A place for every account."
+                           FontSize="25" FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           TextWrapping="Wrap" Margin="0,10,0,8" />
+                <TextBlock Text="Welcome to Google Account Manager. Your local workspace for organizing Google accounts and their connected social profiles."
+                           Style="{StaticResource BodyTextStyle}"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           TextWrapping="Wrap" MaxWidth="660"
+                           HorizontalAlignment="Left" />
+            </StackPanel>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <Border Background="{StaticResource AccentSurfaceBrush}"
+                        CornerRadius="8" Padding="14" Margin="0,0,0,12"
+                        Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource BodyTextStyle}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <Button Content="Try again" Command="{Binding RetryLoadCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                HorizontalAlignment="Left" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Loading your saved accounts..." Style="{StaticResource BodyTextStyle}"
+                           Margin="0,0,0,12"
+                           Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <controls:EmptyState IconData="{StaticResource GoogleAccountIcon}"
+                                     Heading="No Google accounts added yet."
+                                     Description="Add an account from Google Accounts to start organizing your local workspace."
+                                     Visibility="{Binding IsEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <Border Style="{StaticResource CardStyle}"
+                        Visibility="{Binding HasAccounts, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="10" HorizontalAlignment="Left"
+                                Background="{StaticResource AccentSurfaceBrush}" Margin="0,0,0,18">
+                            <controls:OutlineIcon Data="{StaticResource GoogleAccountIcon}" Width="24" Height="24"
+                                                  Foreground="{StaticResource AccentBrush}" />
+                        </Border>
+                        <TextBlock Text="Google accounts" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock FontSize="23" FontWeight="SemiBold" Margin="0,8,0,0"
+                                   Foreground="{StaticResource PrimaryTextBrush}">
+                            <Run Text="{Binding AccountCount, Mode=OneWay}" />
+                            <Run Text=" saved locally" FontSize="13" FontWeight="Normal"
+                                 Foreground="{StaticResource SecondaryTextBrush}" />
+                        </TextBlock>
+                        <TextBlock Text="Manage your local account records from Google Accounts."
+                                   Style="{StaticResource BodyTextStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <StackPanel Margin="0,0,0,12" Visibility="{Binding HasSocialError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding SocialErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" />
+                    <Button Content="Try again" Command="{Binding RetrySocialLoadCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,9,0,0" />
+                </StackPanel>
+                <TextBlock Text="Loading social profiles…" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,12"
+                           Visibility="{Binding IsSocialLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <controls:EmptyState
+                                 IconData="{StaticResource SocialProfilesIcon}"
+                                 Heading="No social profiles linked yet."
+                                 Description="Add profile links from Social Profiles to organize them under your Google accounts."
+                                 Visibility="{Binding IsSocialEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <Border Style="{StaticResource CardStyle}" Visibility="{Binding HasSocialProfiles, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="10" HorizontalAlignment="Left" Background="{StaticResource AccentSurfaceBrush}" Margin="0,0,0,18">
+                            <controls:OutlineIcon Data="{StaticResource SocialProfilesIcon}" Width="24" Height="24" Foreground="{StaticResource AccentBrush}" />
+                        </Border>
+                        <TextBlock Text="Social profiles" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock FontSize="23" FontWeight="SemiBold" Margin="0,8,0,0">
+                            <Run Text="{Binding SocialProfileCount, Mode=OneWay}" /><Run Text=" linked locally" FontSize="13" FontWeight="Normal" Foreground="{StaticResource SecondaryTextBrush}" />
+                        </TextBlock>
+                        <TextBlock Text="Profile links grouped under your Google accounts." Style="{StaticResource BodyTextStyle}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Border Background="{StaticResource AccentSurfaceBrush}"
+                CornerRadius="8" Padding="16" Margin="0,20,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <controls:OutlineIcon Data="{StaticResource InfoIcon}"
+                                      Width="18" Height="18"
+                                      Foreground="{StaticResource AccentBrush}"
+                                      VerticalAlignment="Top" Margin="0,1,12,0" />
+                <TextBlock Grid.Column="1"
+                           Text="Your records stay on this device. Profile links open with the parent account’s assigned browser profile."
+                           Style="{StaticResource BodyTextStyle}"
+                           TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

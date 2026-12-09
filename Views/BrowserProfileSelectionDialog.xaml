@@ -1,0 +1,98 @@
+<Window x:Class="GoogleAccountManager.Views.BrowserProfileSelectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Assign Browser Profile" Style="{StaticResource ApplicationWindowStyle}"
+        Width="560" SizeToContent="Height" MaxHeight="720" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        AutomationProperties.Name="Assign Browser Profile" AutomationProperties.AutomationId="BrowserProfileSelectionDialog">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="26,22,26,24">
+            <TextBlock Text="Assign Browser Profile" FontSize="21" FontWeight="SemiBold" />
+            <TextBlock Text="Choose an existing profile manually. This does not verify which Google account is signed in."
+                       Style="{StaticResource BodyTextStyle}" Margin="0,7,0,20" />
+
+            <StackPanel IsEnabled="{Binding CanEdit}">
+                <Label Content="Browser" Target="{Binding ElementName=BrowserChoice}"
+                       Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox x:Name="BrowserChoice" ItemsSource="{Binding BrowserOptions}"
+                          DisplayMemberPath="Name" SelectedItem="{Binding SelectedBrowser, Mode=TwoWay}"
+                          Style="{StaticResource FormComboBoxStyle}"
+                          AutomationProperties.Name="Browser" AutomationProperties.AutomationId="BrowserChoice" />
+
+                <Grid Margin="0,19,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Existing profiles" Target="{Binding ElementName=DetectedProfiles}"
+                           Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" Padding="0" />
+                    <Button Grid.Column="1" Content="Refresh Detection" Command="{Binding RefreshCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            AutomationProperties.AutomationId="RefreshDetectionButton" />
+                </Grid>
+                <ListBox x:Name="DetectedProfiles" ItemsSource="{Binding Profiles}"
+                         SelectedItem="{Binding SelectedProfile, Mode=TwoWay}" SelectionMode="Single"
+                         MaxHeight="250" Background="{StaticResource CardBrush}"
+                         Foreground="{StaticResource PrimaryTextBrush}" BorderBrush="{StaticResource BorderBrush}"
+                         BorderThickness="1" Padding="4" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ItemContainerStyle="{StaticResource ProfileListItemStyle}"
+                         Visibility="{Binding HasProfiles, Converter={StaticResource BooleanToVisibilityConverter}}"
+                         AutomationProperties.Name="Detected browser profiles" AutomationProperties.AutomationId="DetectedProfiles">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding DisplayName}" FontSize="13" FontWeight="SemiBold"
+                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}" />
+                                <TextBlock Style="{StaticResource CaptionTextStyle}" Margin="0,3,0,0"
+                                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding ProfileDirectory}">
+                                    <Run Text="Folder: " /><Run Text="{Binding ProfileDirectory, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="6" Padding="16"
+                        Visibility="{Binding HasNoProfiles, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="No existing profiles detected for this browser." FontWeight="SemiBold" />
+                        <TextBlock Text="Create or open a profile in the browser, then choose Refresh Detection."
+                                   Style="{StaticResource CaptionTextStyle}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <TextBlock Text="Please wait…" Style="{StaticResource CaptionTextStyle}" Margin="0,12,0,0"
+                       Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Border Background="{StaticResource ErrorSurfaceBrush}" CornerRadius="6" Padding="12,9" Margin="0,14,0,0"
+                    Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Browser profile error" />
+            </Border>
+            <Border Background="{StaticResource AccentSurfaceBrush}" CornerRadius="6" Padding="12,9" Margin="0,14,0,0"
+                    Visibility="{Binding HasStatus, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BodyTextStyle}"
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Browser profile status" />
+            </Border>
+
+            <Grid Margin="0,22,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Content="Remove assignment" Command="{Binding RemoveAssignmentCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" IsEnabled="{Binding CanRemoveAssignment}"
+                        HorizontalAlignment="Left" AutomationProperties.AutomationId="RemoveAssignmentButton" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12,0,0,0">
+                    <Button Content="Cancel" IsCancel="True" Style="{StaticResource SecondaryButtonStyle}"
+                            IsEnabled="{Binding CanClose}" MinWidth="78" Margin="0,0,10,0" />
+                    <Button Content="{Binding SaveButtonText}" Command="{Binding SaveCommand}" IsDefault="True"
+                            Style="{StaticResource PrimaryButtonStyle}" MinWidth="78"
+                            AutomationProperties.AutomationId="ProfileSelectionSaveButton" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

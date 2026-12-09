@@ -1,0 +1,192 @@
+<Window x:Class="GoogleAccountManager.Views.AccountDetailsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:GoogleAccountManager.Controls"
+        Title="Account Details" Style="{StaticResource ApplicationWindowStyle}"
+        Width="560" SizeToContent="Height" MaxHeight="700" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        AutomationProperties.Name="Account Details" AutomationProperties.AutomationId="AccountDetailsDialog">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="26,22,26,24">
+            <TextBlock Text="Account Details" FontSize="21" FontWeight="SemiBold" />
+
+            <Grid Margin="0,22,0,21">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <controls:AccountAvatar AvatarPath="{Binding AvatarPath}" Initials="{Binding Initials}"
+                                        Diameter="54" VerticalAlignment="Center" Margin="0,0,14,0"
+                                        AutomationProperties.Name="Account profile picture" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding DisplayLabel}" FontSize="16" FontWeight="SemiBold"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding DisplayLabel}" AutomationProperties.AutomationId="DetailsDisplayName" />
+                    <TextBlock Text="{Binding Email}" Style="{StaticResource CaptionTextStyle}"
+                               Margin="0,4,0,0" TextWrapping="Wrap" ToolTip="{Binding Email}"
+                               AutomationProperties.AutomationId="DetailsEmail" />
+                    <Border Background="{StaticResource AccentSurfaceBrush}" CornerRadius="5"
+                            Padding="7,3" HorizontalAlignment="Left" Margin="0,6,0,0">
+                        <TextBlock Text="Local account" FontSize="11" Foreground="{StaticResource AccentBrush}" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,0,0,19" />
+            <TextBlock Text="Notes" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,5" />
+            <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <TextBlock Text="{Binding NotesDisplay}" TextWrapping="Wrap"
+                           AutomationProperties.AutomationId="DetailsNotes" />
+            </ScrollViewer>
+            <TextBlock Text="Date added" Style="{StaticResource CaptionTextStyle}" Margin="0,17,0,5" />
+            <TextBlock Text="{Binding DateAdded}" AutomationProperties.AutomationId="DetailsDateAdded" />
+
+            <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,20,0,0">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Browser Profile" FontSize="14" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="1" Text="{Binding Browser.StatusText}" Style="{StaticResource CaptionTextStyle}" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <TextBlock Text="No browser profile assigned." Style="{StaticResource BodyTextStyle}" Margin="0,14,0,0"
+                               Visibility="{Binding Browser.HasNoAssignment, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <Grid Margin="0,16,0,0" Visibility="{Binding Browser.HasAssignment, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="42" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="8" Background="{StaticResource AccentSurfaceBrush}" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <controls:OutlineIcon Data="{StaticResource BrowserIcon}" Width="22" Height="22" Foreground="{StaticResource AccentBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Browser.BrowserName}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Browser.ProfileCaption}" Style="{StaticResource CaptionTextStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Browser.ProfileCaption}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Chosen manually. This does not verify which Google account is signed in." Style="{StaticResource CaptionTextStyle}" Margin="0,13,0,0" />
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Button Content="Change Profile" Command="{Binding Browser.ChangeProfileCommand}" Style="{StaticResource SecondaryButtonStyle}" AutomationProperties.AutomationId="ChangeBrowserProfileButton" />
+                        <Button Grid.Column="2" Content="Open Browser" Command="{Binding Browser.OpenBrowserCommand}" Style="{StaticResource PrimaryButtonStyle}" AutomationProperties.AutomationId="DetailsOpenBrowserButton" />
+                    </Grid>
+                    <TextBlock Text="{Binding Browser.ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" TextWrapping="Wrap" Margin="0,12,0,0"
+                               Visibility="{Binding Browser.HasError, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,16,0,0">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Social Profiles" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="+ Add Social Profile" Command="{Binding AddSocialProfileCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" Padding="9,6" FontSize="12" AutomationProperties.AutomationId="DetailsAddSocialProfileButton" />
+                    </Grid>
+                    <TextBlock Text="No social profiles linked yet." Style="{StaticResource BodyTextStyle}" Margin="0,13,0,0"
+                               Visibility="{Binding HasNoLinkedProfiles, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <TextBlock Text="Loading linked profiles…" Style="{StaticResource BodyTextStyle}" Margin="0,13,0,0"
+                               Visibility="{Binding SocialsLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <StackPanel Margin="0,13,0,0" Visibility="{Binding HasSocialError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="{Binding SocialErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" />
+                        <Button Content="Reload profiles" Command="{Binding ReloadSocialProfilesCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,9,0,0" />
+                    </StackPanel>
+                    <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,10,0,0"
+                                  Visibility="{Binding HasLinkedProfiles, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <ItemsControl ItemsSource="{Binding LinkedSocialProfiles}" AutomationProperties.Name="Linked social profiles">
+                            <ItemsControl.Resources><controls:GeometryResourceConverter x:Key="SocialIconConverter" /></ItemsControl.Resources>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3,0,3">
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <Button Command="{Binding DetailsCommand}" Style="{StaticResource AccountCardButtonStyle}" Padding="5,7" Margin="-5,0,0,0" BorderThickness="0"
+                                                ToolTip="View profile details" AutomationProperties.Name="{Binding ProfileName}" AutomationProperties.AutomationId="AccountSocialDetailsButton">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <controls:SocialProfileAvatar AvatarPath="{Binding AvatarPath}" IconKey="{Binding IconKey}" Diameter="30" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="1" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding ProfileName}" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding ProfileName}" />
+                                                    <TextBlock Text="{Binding Platform}" Style="{StaticResource CaptionTextStyle}" Margin="0,3,0,0" />
+                                                </StackPanel>
+                                                <controls:OutlineIcon Grid.Column="2" Data="{StaticResource ChevronRightIcon}" Width="13" Height="13" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Button>
+                                        <Button Grid.Column="1" Content="Open Profile" Command="{Binding OpenCommand}" Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="9,6" Margin="9,0,0,0" VerticalAlignment="Center" ToolTip="{Binding ProfileUrl}" AutomationProperties.AutomationId="AccountOpenSocialButton" />
+                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" Margin="39,4,0,4" TextWrapping="Wrap"
+                                                   Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.LiveSetting="Polite" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,16,0,0">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="Linked AI Services" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="Link AI Service" Command="{Binding LinkAiServiceCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                Padding="9,6" FontSize="12" AutomationProperties.AutomationId="DetailsLinkAiServiceButton" />
+                    </Grid>
+                    <TextBlock Text="No AI services linked yet." Style="{StaticResource BodyTextStyle}" Margin="0,13,0,0"
+                               Visibility="{Binding HasNoLinkedAiServices, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <TextBlock Text="Loading linked AI services…" Style="{StaticResource BodyTextStyle}" Margin="0,13,0,0"
+                               Visibility="{Binding AiServicesLoading, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <StackPanel Margin="0,13,0,0" Visibility="{Binding HasAiError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="{Binding AiErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" />
+                        <Button Content="Reload services" Command="{Binding ReloadAiServicesCommand}" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,9,0,0" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding LinkedAiServices}" Margin="0,9,0,0" AutomationProperties.Name="Linked AI services"
+                                  Visibility="{Binding HasLinkedAiServices, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6,0,6">
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="28" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <controls:OutlineIcon Data="{StaticResource LinkIcon}" Width="18" Height="18" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding DisplayLabel}" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayLabel}" />
+                                        <TextBlock Text="{Binding ServiceName}" Style="{StaticResource CaptionTextStyle}"
+                                                   Visibility="{Binding HasCustomLabel, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <TextBlock Text="{Binding BalanceDisplay}" Style="{StaticResource CaptionTextStyle}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding BalanceStatusDisplay}" Style="{StaticResource CaptionTextStyle}" Foreground="{StaticResource AccentBrush}" />
+                                        <TextBlock Text="{Binding TodayGenerationCount, StringFormat='Videos marked today: {0}'}" Style="{StaticResource CaptionTextStyle}" />
+                                        <TextBlock Text="{Binding Monitoring.DownloadsToday, StringFormat='Downloads detected today: {0}'}" Style="{StaticResource CaptionTextStyle}"
+                                                   Visibility="{Binding Monitoring.Enabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Content="Open Service" Command="{Binding OpenCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                            FontSize="12" Padding="9,6" VerticalAlignment="Center" AutomationProperties.AutomationId="AccountOpenAiServiceButton" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" Margin="0,7,0,0"
+                                               Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}" AutomationProperties.LiveSetting="Polite" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,16,0,0" Padding="12,9" CornerRadius="6" Background="{StaticResource ErrorSurfaceBrush}"
+                    Visibility="{Binding HasError, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorTextBrush}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Account details error" />
+            </Border>
+            <Border Margin="0,16,0,0" Padding="12,9" CornerRadius="6" Background="{StaticResource AccentSurfaceBrush}"
+                    Visibility="{Binding HasWarning, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding WarningMessage}" Style="{StaticResource BodyTextStyle}"
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Account picture notice" />
+            </Border>
+
+            <Grid Margin="0,24,0,0" IsEnabled="{Binding CanClose}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button Content="Remove Account" Command="{Binding RemoveCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"
+                        AutomationProperties.AutomationId="RemoveAccountButton" />
+                <Button Grid.Column="1" Content="Edit Account" Command="{Binding EditCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}" Margin="12,0,0,0"
+                        AutomationProperties.AutomationId="EditAccountButton" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

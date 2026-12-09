@@ -1,0 +1,61 @@
+<Window x:Class="GoogleAccountManager.Views.AddSocialProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Social Profile" Style="{StaticResource ApplicationWindowStyle}"
+        Width="520" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        MaxHeight="740" AutomationProperties.Name="Add Social Profile">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="26,22,26,24">
+            <TextBlock Text="Add Social Profile" FontSize="21" FontWeight="SemiBold" />
+            <TextBlock Text="Organize a profile under a saved Google account. No social sign-in is required."
+                       Style="{StaticResource BodyTextStyle}" Margin="0,7,0,18" />
+            <StackPanel IsEnabled="{Binding CanEdit}">
+                <Label Content="Google Account (required)" Target="{Binding ElementName=AccountInput}"
+                       Style="{StaticResource FieldLabelStyle}" />
+                <ComboBox x:Name="AccountInput" ItemsSource="{Binding Accounts}" SelectedItem="{Binding SelectedAccount}"
+                          DisplayMemberPath="Email" Style="{StaticResource FormComboBoxStyle}"
+                          AutomationProperties.Name="Google Account" AutomationProperties.AutomationId="AccountInput" />
+                <Label Content="Platform (required)" Target="{Binding ElementName=PlatformInput}"
+                       Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <ComboBox x:Name="PlatformInput" ItemsSource="{Binding Platforms}" SelectedItem="{Binding SelectedPlatform}"
+                          Style="{StaticResource FormComboBoxStyle}" AutomationProperties.Name="Platform"
+                          AutomationProperties.AutomationId="PlatformInput" />
+                <Label Content="Profile name (required)" Target="{Binding ElementName=ProfileNameInput}"
+                       Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="ProfileNameInput" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource FormTextBoxStyle}" AutomationProperties.Name="Profile name"
+                         AutomationProperties.AutomationId="ProfileNameInput" />
+                <Label Content="Profile URL (required)" Target="{Binding ElementName=ProfileUrlInput}"
+                       Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="ProfileUrlInput" Text="{Binding ProfileUrl, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource FormTextBoxStyle}" AutomationProperties.Name="Profile URL"
+                         AutomationProperties.AutomationId="ProfileUrlInput" />
+                <TextBlock Text="Use a complete http:// or https:// address." Style="{StaticResource CaptionTextStyle}" Margin="0,5,0,0" />
+                <Label Content="Username / Handle (optional)" Target="{Binding ElementName=UsernameInput}"
+                       Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="UsernameInput" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource FormTextBoxStyle}" AutomationProperties.Name="Username or handle"
+                         AutomationProperties.AutomationId="UsernameInput" />
+                <Label Content="Notes (optional)" Target="{Binding ElementName=SocialNotesInput}"
+                       Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                <TextBox x:Name="SocialNotesInput" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource FormTextBoxStyle}" Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Notes"
+                         AutomationProperties.AutomationId="SocialNotesInput" />
+            </StackPanel>
+            <Border Margin="0,14,0,0" Padding="12,9" CornerRadius="6" Background="{StaticResource ErrorSurfaceBrush}"
+                    Visibility="{Binding HasValidationMessage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock Text="{Binding ValidationMessage}" Foreground="{StaticResource ErrorTextBrush}" TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Validation message" />
+            </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource SecondaryButtonStyle}"
+                        IsEnabled="{Binding CanClose}" MinWidth="78" Margin="0,0,10,0"
+                        AutomationProperties.AutomationId="CancelSocialProfileButton" />
+                <Button Content="{Binding SaveButtonText}" Command="{Binding SaveCommand}" IsDefault="True"
+                        Style="{StaticResource PrimaryButtonStyle}" MinWidth="78" AutomationProperties.AutomationId="SaveSocialProfileButton" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
